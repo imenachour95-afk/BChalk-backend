@@ -142,13 +142,11 @@ def chat():
     }
     response = requests.post(GROQ_API_URL, headers=headers, json=payload)
     data = response.json()
-
     try:
         bot_reply = data["choices"][0]["message"]["content"]
         memory.add_bot_message(session_id)
     except (KeyError, IndexError):
-        return jsonify({"error": "Erreur lors de la génération", "details": data}), 500
-
+        return jsonify({"error": "The service is temporarily overloaded; please try again in a few minutes.", "details": data}), 500
     # hotels_found = None
 
     # if has_enough_criteria(criteria):
