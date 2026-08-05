@@ -39,12 +39,25 @@ def build_grounding_block(relevant_corrections):
 
 def has_enough_criteria(criteria):
     """
-    Starts a search as soon as at least ONE criterion (any field) is provided.
+    'Book' intent needs the important details (dates, budget, people) before
+    searching. 'Browse' intent (or no clear intent) can search as soon as a
+    destination/city is known.
     """
     if not criteria:
         return False
-    fields = ["destination", "city", "budget", "duration", "people", "check_in_date", "room_type"]
-    return any(criteria.get(field) for field in fields)
+    if not (criteria.get("destination") or criteria.get("city")):
+        return False
+
+    intent = criteria.get("intent")
+    if intent == "book":
+        # el client 7ajتها reservation réelle -> lezmou el essentiel el 9bal ma tsayer el recherche
+        return bool(
+            criteria.get("check_in_date")
+            and criteria.get("duration")
+            and criteria.get("people")
+        )
+    # browse wella intent mahouch precis -> destination/city kifi
+    return True
 
 
 @app.route('/')

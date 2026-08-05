@@ -106,6 +106,12 @@ EXTRACTION_PROMPT = (
     "but do NOT block them from seeing options while waiting for those extra details. "
     "If the customer gave no destination or city at all, ask for at least that one "
     "piece of information."
+    "Also return an additional key: intent (string), with one of these exact values: "
+    '"book" if the customer explicitly expresses a clear intention to make a reservation '
+    '(e.g. "je veux réserver", "n7eb n7ajez", "I want to book"), '
+    '"browse" if the customer is just asking to see/explore options '
+    '(e.g. "montre-moi les hôtels", "chnowa 3andkom", "show me options"), '
+    "or null if the intent is unclear. "
 
 )
 # EXTRACTION_PROMPT = (
